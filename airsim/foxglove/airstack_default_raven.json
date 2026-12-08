@@ -1,0 +1,790 @@
+{
+  "configById": {
+    "robot-commands.Robot Tasks!2mqrmqp_r1": {
+      "robot": "robot_1",
+      "activeTab": "semantic_search",
+      "takeoff": {
+        "target_altitude_m": 10,
+        "velocity_m_s": 1
+      },
+      "fixed_trajectory": {
+        "type": "Figure8",
+        "attributes": [
+          [
+            "frame_id",
+            "base_link"
+          ],
+          [
+            "length",
+            "4"
+          ],
+          [
+            "width",
+            "2"
+          ],
+          [
+            "height",
+            "0.0"
+          ],
+          [
+            "velocity",
+            "2.0"
+          ],
+          [
+            "max_acceleration",
+            "1.0"
+          ]
+        ],
+        "loop": false
+      },
+      "land": {
+        "velocity_m_s": 0.3
+      },
+      "navigate": {
+        "frame_id": "map",
+        "waypoints": "[[-7.59,5.71,10],[-14.63,-1.25,10]]",
+        "goal_tolerance_m": 1.5,
+        "use_editor": true,
+        "_waypoints_open": true
+      },
+      "exploration": {
+        "search_bounds": "[[29.75,-134.55,0],[18.06,-49.89,0],[-50.63,-69.34,0],[-33.74,-124.81,0]]",
+        "min_altitude_agl": 0,
+        "max_altitude_agl": 16,
+        "min_flight_speed": 2.5,
+        "max_flight_speed": 4,
+        "time_limit_sec": 180,
+        "use_editor": true,
+        "_search_bounds_open": true
+      },
+      "coverage": {
+        "coverage_area": "[]",
+        "min_altitude_agl": 10,
+        "max_altitude_agl": 16,
+        "min_flight_speed": 1,
+        "max_flight_speed": 3,
+        "line_spacing_m": 5,
+        "heading_deg": 0,
+        "use_editor": true
+      },
+      "object_search": {
+        "object_class": "",
+        "search_area": "[[15.32,20.76,0],[15.25,-0.93,0],[31,-1.23,0],[31.29,19.46,0]]",
+        "min_altitude_agl": 3,
+        "max_altitude_agl": 10,
+        "min_flight_speed": 1,
+        "max_flight_speed": 3,
+        "time_limit_sec": 120,
+        "target_count": 1,
+        "use_editor": true,
+        "_search_area_open": true
+      },
+      "object_counting": {
+        "object_class": "",
+        "count_area": "[[15.32,20.76,0],[15.25,-0.93,0],[31,-1.23,0],[31.29,19.46,0]]",
+        "min_altitude_agl": 3,
+        "max_altitude_agl": 10,
+        "min_flight_speed": 1,
+        "max_flight_speed": 3,
+        "use_editor": true,
+        "_count_area_open": true
+      },
+      "semantic_search": {
+        "query": "tower crane, forklift, blue tarp",
+        "search_area": "",
+        "min_altitude_agl": 3,
+        "max_altitude_agl": 15,
+        "min_flight_speed": 0.2,
+        "max_flight_speed": 0.5,
+        "confidence_threshold": 0.95,
+        "background_queries": "sky, ground, grass, road, building",
+        "use_editor": true,
+        "_search_area_open": false
+      },
+      "tab": "semantic_search",
+      "query": "tower crane, forklift, blue tarp",
+      "waypoints": "[[-7.59,5.71,10],[-14.63,-1.25,10]]",
+      "tolerance": 1.5,
+      "shape": "Figure8",
+      "frame": "base_link",
+      "velocity": "2.0",
+      "attributes": {
+        "frame_id": "base_link",
+        "length": "4",
+        "width": "2",
+        "height": "0.0",
+        "velocity": "2.0",
+        "max_acceleration": "1.0"
+      }
+    },
+    "Image!1sjfufo": {
+      "cameraState": {
+        "distance": 20,
+        "perspective": true,
+        "phi": 60,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "targetOffset": [
+          0,
+          0,
+          0
+        ],
+        "targetOrientation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "thetaOffset": 60,
+        "fovy": 45,
+        "near": 0.5,
+        "far": 5000
+      },
+      "followMode": "follow-pose",
+      "scene": {},
+      "transforms": {},
+      "topics": {},
+      "layers": {},
+      "publish": {
+        "type": "point",
+        "poseTopic": "/move_base_simple/goal",
+        "pointTopic": "/clicked_point",
+        "poseEstimateTopic": "/initialpose",
+        "poseEstimateXDeviation": 0.5,
+        "poseEstimateYDeviation": 0.5,
+        "poseEstimateThetaDeviation": 0.26179939
+      },
+      "synchronize": false,
+      "imageMode": {
+        "imageTopic": "/robot_1/sensors/front_stereo/left/image_rect",
+        "calibrationTopic": "/robot_1/sensors/front_stereo/left/camera_info"
+      }
+    },
+    "Image!3azkxy9": {
+      "cameraState": {
+        "distance": 20,
+        "perspective": true,
+        "phi": 60,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "targetOffset": [
+          0,
+          0,
+          0
+        ],
+        "targetOrientation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "thetaOffset": 60,
+        "fovy": 45,
+        "near": 0.5,
+        "far": 5000
+      },
+      "followMode": "follow-pose",
+      "scene": {},
+      "transforms": {},
+      "topics": {},
+      "layers": {},
+      "publish": {
+        "type": "point",
+        "poseTopic": "/move_base_simple/goal",
+        "pointTopic": "/clicked_point",
+        "poseEstimateTopic": "/initialpose",
+        "poseEstimateXDeviation": 0.5,
+        "poseEstimateYDeviation": 0.5,
+        "poseEstimateThetaDeviation": 0.26179939
+      },
+      "synchronize": false,
+      "imageMode": {
+        "imageTopic": "/robot_1/sensors/front_stereo/left/depth_ground_truth",
+        "calibrationTopic": "/robot_1/sensors/front_stereo/left/camera_info",
+        "minValue": 0,
+        "maxValue": 100
+      }
+    },
+    "Tab!3utzhs8": {
+      "activeTabIdx": 0,
+      "tabs": [
+        {
+          "title": "robot 1",
+          "layout": {
+            "first": "robot-commands.Robot Tasks!2mqrmqp_r1",
+            "second": {
+              "first": "Image!1sjfufo",
+              "second": "Image!3azkxy9",
+              "direction": "row"
+            },
+            "direction": "row",
+            "splitPercentage": 37.108732927334
+          }
+        }
+      ]
+    },
+    "3D!1devslg": {
+      "cameraState": {
+        "perspective": true,
+        "distance": 126.75940887904578,
+        "phi": 63.14573298494094,
+        "thetaOffset": -1.0181208616921067,
+        "targetOffset": [
+          47.12453861956784,
+          177.52573252894342,
+          0.3731855740022526
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "targetOrientation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "fovy": 45,
+        "near": 0.5,
+        "far": 5000
+      },
+      "followMode": "follow-none",
+      "scene": {
+        "transforms": {
+          "visible": true,
+          "editable": true,
+          "showLabel": true,
+          "enablePreloading": true,
+          "offsetReferenceFrame": "fixed-frame"
+        }
+      },
+      "transforms": {
+        "frame:map": {
+          "visible": false
+        },
+        "frame:enu_origin": {
+          "visible": true
+        },
+        "frame:camera_left": {
+          "visible": false
+        },
+        "frame:base_link": {
+          "visible": false
+        },
+        "frame:base_link_body_body_link": {
+          "visible": false
+        },
+        "frame:base_link_ZED_X": {
+          "visible": false
+        },
+        "frame:camera_right": {
+          "visible": false
+        },
+        "frame:imu": {
+          "visible": false
+        },
+        "frame:OS1_REV6_128_10hz___512_resolution": {
+          "visible": false
+        },
+        "frame:lidar": {
+          "visible": false
+        },
+        "frame:rotor0": {
+          "visible": false
+        },
+        "frame:rotor1": {
+          "visible": false
+        },
+        "frame:rotor2": {
+          "visible": false
+        },
+        "frame:rotor3": {
+          "visible": false
+        },
+        "frame:base_link_frd": {
+          "visible": false
+        },
+        "frame:map_ned": {
+          "visible": false
+        },
+        "frame:world": {
+          "visible": false
+        },
+        "frame:robot_1/base_link": {
+          "visible": true
+        },
+        "frame:robot_1/robot_pose": {
+          "visible": true
+        },
+        "frame:tracking_point_stabilized": {
+          "visible": false
+        },
+        "frame:tracking_point": {
+          "visible": false
+        },
+        "frame:look_ahead_point_stabilized": {
+          "visible": false
+        },
+        "frame:look_ahead_point": {
+          "visible": false
+        },
+        "frame:base_link_stabilized": {
+          "visible": false
+        }
+      },
+      "topics": {
+        "/gcs/robot_markers": {
+          "visible": true,
+          "showOutlines": false,
+          "namespaces": {
+            "robot_labels": {
+              "visible": true
+            },
+            "robot_positions": {
+              "visible": false
+            },
+            "robot_meshes": {
+              "visible": true
+            },
+            "robot_1_axes": {
+              "visible": true
+            },
+            "robot_1_traj": {
+              "visible": true
+            },
+            "robot_1_vdb": {
+              "visible": false
+            },
+            "robot_1_global_plan": {
+              "visible": true
+            },
+            "robot_2_vdb": {
+              "visible": false
+            },
+            "robot_3_vdb": {
+              "visible": false
+            },
+            "robot_3_traj": {
+              "visible": true
+            },
+            "robot_3_global_plan": {
+              "visible": true
+            }
+          }
+        },
+        "/initialpose": {
+          "visible": false
+        },
+        "/move_base_simple/goal": {
+          "visible": false
+        },
+        "/gcs/payload_markers": {
+          "visible": true,
+          "namespaces": {
+            "robot_1_filtered_rays": {
+              "visible": true
+            }
+          },
+          "showOutlines": true
+        },
+        "/gcs/waypoints/path": {
+          "visible": true,
+          "gradient": [
+            "#6bffbaff",
+            "#6bff95ff"
+          ],
+          "lineWidth": 0.2,
+          "type": "axis",
+          "axisScale": 0.8
+        },
+        "/gcs/polygon/markers": {
+          "visible": true,
+          "color": "#fc0000ff"
+        },
+        "/gcs/waypoints/save_markers": {
+          "visible": true
+        },
+        "/gcs/polygon/save_markers": {
+          "visible": true
+        },
+        "/gcs/sim_ground": {
+          "visible": true,
+          "showOutlines": true
+        },
+        "/gcs/waypoints/markers": {
+          "visible": true
+        },
+        "/robot_1/trajectory_controller/trajectory_vis": {
+          "visible": false
+        },
+        "/robot_1/vdb_mapping/vdb_map_visualization": {
+          "visible": false
+        },
+        "/robot_1/perception/stereo_image_proc/point_cloud": {
+          "visible": false
+        },
+        "/robot_1/sensors/front_stereo/left/image_rect": {
+          "visible": false
+        },
+        "/robot_1/sensors/front_stereo/right/image_rect": {
+          "visible": false
+        },
+        "/robot_1/global_plan": {
+          "visible": true,
+          "lineWidth": 0.2577
+        },
+        "/gcs/robot_1/frontier_viewpoints": {
+          "visible": true,
+          "pointSize": 23.19,
+          "pointShape": "circle",
+          "stixelsEnabled": false,
+          "colorField": "z",
+          "colorMode": "flat",
+          "colorMap": "turbo",
+          "cubeSize": 0.455,
+          "flatColor": "#ffffffff"
+        },
+        "/gcs/payload/robot_1/filtered_rays": {
+          "visible": false
+        },
+        "/gcs/payload/robot_1/frontier_viewpoints": {
+          "visible": true,
+          "colorField": "z",
+          "colorMode": "flat",
+          "colorMap": "turbo",
+          "pointSize": 13.67,
+          "flatColor": "#ff0000ff",
+          "pointShape": "circle"
+        },
+        "/gcs/payload/robot_1/rgb_voxels": {
+          "visible": true,
+          "colorField": "rgb",
+          "colorMode": "rgb",
+          "colorMap": "turbo",
+          "pointShape": "cube",
+          "cubeSize": 0.5
+        },
+        "/gcs/payload/robot_1/voxel_rgb": {
+          "visible": true,
+          "showOutlines": true,
+          "colorField": "rgb",
+          "colorMode": "rgb",
+          "colorMap": "turbo",
+          "pointSize": 10
+        },
+        "/robot_1/filtered_rays": {
+          "visible": false
+        },
+        "/gcs/payload/robot_1/raw_frontiers": {
+          "visible": false,
+          "colorField": "z",
+          "colorMode": "flat",
+          "colorMap": "turbo",
+          "pointSize": 9,
+          "flatColor": "#fd0000ff"
+        },
+        "/gcs/consensus_AABBs": {
+          "visible": true
+        },
+        "/gcs/payload/robot_1/explored_area_coverage": {
+          "visible": true
+        },
+        "/gcs/payload/robot_1/filtered_frontiers": {
+          "visible": true
+        },
+        "/gcs/payload/robot_2/filtered_rays": {
+          "visible": false
+        },
+        "/gcs/payload/robot_3/explored_area_coverage": {
+          "visible": true
+        },
+        "/gcs/payload/robot_3/filtered_frontiers": {
+          "visible": true
+        },
+        "/gcs/payload/robot_3/filtered_rays": {
+          "visible": false
+        },
+        "/gcs/payload/robot_3/shared_frontiers": {
+          "visible": false
+        },
+        "/gcs/payload/robot_2/shared_frontiers": {
+          "visible": false
+        },
+        "/gcs/payload/robot_2/filtered_frontiers": {
+          "visible": true
+        },
+        "/gcs/payload/robot_2/explored_area_coverage": {
+          "visible": true
+        },
+        "/gcs/annotations/bboxes": {
+          "visible": true
+        },
+        "/gcs/payload/robot_1/auction_table": {
+          "visible": false
+        },
+        "/gcs/payload/robot_2/auction_table": {
+          "visible": false
+        },
+        "/gcs/payload/robot_3/confirmed_targets": {
+          "visible": false
+        },
+        "/gcs/payload/robot_3/auction_table": {
+          "visible": false
+        },
+        "/gcs/payload/robot_1/confirmed_targets": {
+          "visible": false
+        },
+        "/gcs/payload/robot_2/confirmed_targets": {
+          "visible": false
+        },
+        "/gcs/payload/robot_1/shared_frontiers": {
+          "visible": false
+        },
+        "/rayfronts_debug/robot_1/voxels_sim/all": {
+          "visible": true,
+          "pointShape": "cube",
+          "colorField": "sim_0",
+          "colorMode": "gradient",
+          "colorMap": "turbo",
+          "cubeSize": 0.5,
+          "minValue": 0.75,
+          "maxValue": 1
+        },
+        "/rayfronts_debug/robot_3/voxels_sim/q1_crane": {
+          "visible": false,
+          "pointShape": "cube",
+          "cubeSize": 0.5,
+          "colorField": "sim",
+          "colorMode": "gradient",
+          "colorMap": "turbo",
+          "gradient": [
+            "#000000ff",
+            "#f8ff00ff"
+          ],
+          "minValue": 0.8,
+          "maxValue": 1
+        },
+        "/rayfronts_debug/robot_2/voxels_sim/q1_crane": {
+          "visible": false,
+          "colorField": "sim",
+          "colorMode": "gradient",
+          "colorMap": "turbo",
+          "pointShape": "cube",
+          "cubeSize": 0.5,
+          "minValue": 0,
+          "maxValue": 1,
+          "gradient": [
+            "#000000ff",
+            "#ffbc00ff"
+          ]
+        },
+        "/rayfronts_debug/robot_2/voxels_sim/q6_water_tower": {
+          "visible": true,
+          "pointShape": "cube",
+          "cubeSize": 0.5,
+          "colorField": "sim",
+          "colorMode": "gradient",
+          "colorMap": "turbo",
+          "gradient": [
+            "#000000ff",
+            "rgba(227, 177, 135, 1)"
+          ],
+          "minValue": 0.5,
+          "maxValue": 1
+        },
+        "/rayfronts_debug/robot_1/voxels_sim/q0_Traffic_Light": {
+          "visible": false,
+          "colorField": "z",
+          "colorMode": "colormap",
+          "colorMap": "turbo"
+        },
+        "/robot_1/sensors/ouster/point_cloud_raw": {
+          "visible": false,
+          "colorField": "intensity",
+          "colorMode": "colormap",
+          "colorMap": "turbo"
+        },
+        "/robot_1/interface/cmd_pose": {
+          "visible": false
+        },
+        "/robot_1/interface/mavros/global_position/gp_lp_offset": {
+          "visible": false
+        },
+        "/robot_1/vdb_mapping/vdb_map_pointcloud": {
+          "visible": false,
+          "colorField": "z",
+          "colorMode": "colormap",
+          "colorMap": "turbo",
+          "pointSize": 21.38
+        },
+        "/robot_1/droan/traj_debug": {
+          "visible": false
+        },
+        "/robot_1/droan/frustum": {
+          "visible": false
+        },
+        "/robot_1/droan/foreground_expanded": {
+          "visible": false,
+          "cameraInfoTopic": "/robot_1/sensors/chase/camera_info"
+        },
+        "/robot_1/droan/fg_bg_cloud": {
+          "visible": false,
+          "pointSize": 1.5
+        },
+        "/robot_1/droan/expansion_poly": {
+          "visible": false
+        },
+        "/robot_1/droan/expansion_cloud": {
+          "visible": false
+        },
+        "/robot_1/droan/expanded_disparity_fg": {
+          "visible": false
+        },
+        "/filtered_rays": {
+          "visible": true
+        },
+        "/filtered_voxel_bbox": {
+          "visible": true,
+          "ns:ccl_boxes": {
+            "visible": true
+          },
+          "namespaces": {
+            "ccl_boxes": {
+              "visible": true
+            }
+          }
+        },
+        "/frontier_viewpoints": {
+          "visible": false,
+          "colorField": "z",
+          "colorMode": "flat",
+          "colorMap": "turbo",
+          "pointSize": 15.27,
+          "flatColor": "#ff0000ff"
+        },
+        "/annotation_bboxes_all": {
+          "visible": true
+        },
+        "/rayfronts/msg_serv/voxels_sim/all": {
+          "visible": false,
+          "colorField": "sim_2",
+          "colorMode": "gradient",
+          "colorMap": "turbo",
+          "pointShape": "cube",
+          "cubeSize": 0.4,
+          "minValue": 0,
+          "maxValue": 1
+        },
+        "/rayfronts/msg_serv/voxels_sim/q4_tower_crane": {
+          "visible": false,
+          "pointShape": "cube",
+          "cubeSize": 0.4,
+          "colorField": "z",
+          "colorMode": "gradient",
+          "colorMap": "turbo",
+          "maxValue": 1,
+          "minValue": 0.9
+        },
+        "/rayfronts/msg_serv/voxels_sim/q3_road": {
+          "visible": false,
+          "colorField": "z",
+          "colorMode": "colormap",
+          "colorMap": "turbo"
+        },
+        "/rayfronts/msg_serv/voxels_sim/q2_mountain": {
+          "visible": false,
+          "colorField": "z",
+          "colorMode": "colormap",
+          "colorMap": "turbo"
+        },
+        "/rayfronts/msg_serv/voxels_sim/q6_blue_tarp": {
+          "visible": false,
+          "pointShape": "cube",
+          "cubeSize": 0.4,
+          "colorField": "sim",
+          "colorMode": "gradient",
+          "colorMap": "turbo"
+        },
+        "/rayfronts/msg_serv/voxels_sim/q5_tower_crane": {
+          "visible": false,
+          "pointShape": "cube",
+          "cubeSize": 0.4,
+          "colorField": "sim",
+          "colorMode": "gradient",
+          "colorMap": "turbo"
+        },
+        "/rayfronts/msg_serv/voxels_sim/q7_blue_tarp": {
+          "visible": true,
+          "colorField": "sim",
+          "colorMode": "gradient",
+          "colorMap": "turbo",
+          "pointShape": "cube",
+          "cubeSize": 0.4
+        }
+      },
+      "layers": {
+        "grid": {
+          "visible": false,
+          "drawBehind": false,
+          "label": "Grid",
+          "instanceId": "274158a6-8bbc-401d-8a37-c80da88ac0bc",
+          "layerId": "foxglove.Grid",
+          "size": 10,
+          "divisions": 10,
+          "lineWidth": 1,
+          "color": "#248eff",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "3dd9f120-6d9b-43cd-a7c7-d1ff6e1263d8": {
+          "visible": false,
+          "serverConfig": "satellite",
+          "instanceId": "3dd9f120-6d9b-43cd-a7c7-d1ff6e1263d8",
+          "layerId": "foxglove.TiledMap",
+          "opacity": 1,
+          "drawBehind": false,
+          "order": 1,
+          "zPosition": -1
+        }
+      },
+      "publish": {
+        "type": "point",
+        "poseTopic": "/move_base_simple/goal",
+        "pointTopic": "/clicked_point",
+        "poseEstimateTopic": "/initialpose",
+        "poseEstimateXDeviation": 0.5,
+        "poseEstimateYDeviation": 0.5,
+        "poseEstimateThetaDeviation": 0.26179939
+      },
+      "imageMode": {},
+      "synchronize": false,
+      "followTf": "map",
+      "locationFixTopic": "/gcs/map_origin/location"
+    }
+  },
+  "globalVariables": {},
+  "userNodes": {},
+  "playbackConfig": {
+    "speed": 1
+  },
+  "layout": {
+    "first": "3D!1devslg",
+    "second": "Tab!3utzhs8",
+    "direction": "column"
+  }
+}

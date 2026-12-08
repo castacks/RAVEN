@@ -1,0 +1,9 @@
+{
+  "name": "robot-commands",
+  "displayName": "Robot Tasks",
+  "publisher": "AirLab CMU",
+  "version": "2.1.0",
+  "description": "Flight and semantic search controls for the RAVEN benchmark.",
+  "license": "Apache-2.0",
+  "main": "./dist/extension.js"
+}

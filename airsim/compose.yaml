@@ -1,0 +1,105 @@
+name: raven-airsim
+
+x-local-ros: &local-ros
+  ROS_DOMAIN_ID: "1"
+  ROS_LOCALHOST_ONLY: "1"
+  RMW_IMPLEMENTATION: rmw_fastrtps_cpp
+
+services:
+  robot:
+    extends:
+      file: ${AIRSTACK_DIR}/robot/docker/docker-compose.yaml
+      service: robot
+    network_mode: host
+    ipc: host
+    networks: !reset []
+    ports: !reset []
+    deploy: !reset null
+    hostname: robot-1
+    environment:
+      <<: *local-ros
+      ROBOT_NAME: robot_1
+      FCU_URL: udp://:14541@127.0.0.1:14581
+      TGT_SYSTEM: "2"
+      ROBOT_URDF_FILE_PATH: /state/generated/iris.urdf
+      RAVEN_AIRSIM_FLIGHT_ONLY: ${RAVEN_AIRSIM_FLIGHT_ONLY:-1}
+    volumes:
+      - ${RAVEN_ROOT}/airsim:/raven/airsim:ro
+      - ${RAVEN_AIRSIM_STATE_DIR}/generated:/state/generated:ro
+    command:
+      - bash
+      - -c
+      - |
+        set -e
+        source /opt/ros/humble/setup.bash
+        cd /root/AirStack/robot/ros_ws
+        global_planning=false
+        packages=(robot_bringup iris_with_sensors_description interface_bringup robot_interface
+          mavros_interface drone_safety_monitor behavior_bringup behavior_tree behavior_executive
+          local_bringup takeoff_landing_planner trajectory_library droan_gl
+          disparity_expansion trajectory_controller pid_controller)
+        if [[ "$$RAVEN_AIRSIM_FLIGHT_ONLY" != 1 ]]; then
+          global_planning=true
+          packages+=(global_bringup vdb_mapping_ros2)
+        fi
+        colcon build --symlink-install --parallel-workers 3 --packages-up-to "$${packages[@]}"
+        source install/setup.bash
+        python3 /raven/airsim/depth_disparity.py &
+        python3 /raven/airsim/attitude_control.py &
+        exec ros2 launch /raven/airsim/flight.launch.xml "global_planning:=$$global_planning"
+
+  gcs:
+    extends:
+      file: ${AIRSTACK_DIR}/gcs/docker/gcs-base-docker-compose.yaml
+      service: gcs-base
+    network_mode: host
+    ipc: host
+    deploy: !reset null
+    environment: *local-ros
+    volumes:
+      - ${AIRSTACK_DIR}/robot/ros_ws/install:/root/AirStack/robot/ros_ws/install:ro
+      - ${AIRSTACK_DIR}/common/ros_packages:/root/AirStack/robot/ros_ws/src/common:ro
+      - ${RAVEN_ROOT}/airsim:/raven/airsim:ro
+      - ${RAVEN_AIRSIM_STATE_DIR}/generated:/state/generated:ro
+    command:
+      - bash
+      - -c
+      - |
+        set -e
+        source /opt/ros/humble/setup.bash
+        until test -f /root/AirStack/robot/ros_ws/install/behavior_tree_msgs/share/behavior_tree_msgs/package.xml; do sleep 1; done
+        source /root/AirStack/robot/ros_ws/install/setup.bash
+        export AMENT_PREFIX_PATH="/state/generated:$$AMENT_PREFIX_PATH"
+        python3 /raven/airsim/publish_iris.py &
+        python3 /raven/airsim/flight_relay.py &
+        exec ros2 run foxglove_bridge foxglove_bridge --ros-args -p address:=127.0.0.1 -p port:=8765
+
+  px4:
+    image: ${RAVEN_PX4_IMAGE:-airlab-docker.andrew.cmu.edu/airstack/airstack:v0.21.0-dev.26_project-airsim}
+    entrypoint: [bash, -c]
+    network_mode: host
+    ipc: host
+    environment:
+      PX4_ROOT: ${RAVEN_PX4_ROOT:-/root/PX4-Autopilot}
+      PX4_SIM_MODEL: none_iris
+      PX4_PARAM_NAV_RCL_ACT: "0"
+      PX4_PARAM_NAV_DLL_ACT: "0"
+      PX4_PARAM_COM_OBL_RC_ACT: "5"
+      PX4_PARAM_MAV_1_BROADCAST: "1"
+      PX4_PARAM_CBRK_SUPPLY_CHK: "894281"
+    command:
+      - |
+        set -e
+        mkdir -p /tmp/px4_robot_1
+        cd /tmp/px4_robot_1
+        exec "$$PX4_ROOT/build/px4_sitl_default/bin/px4" -d "$$PX4_ROOT/ROMFS/px4fmu_common" -s "$$PX4_ROOT/ROMFS/px4fmu_common/init.d-posix/rcS" -i 1
+
+  bridge:
+    image: ${PROJECT_DOCKER_REGISTRY}/${PROJECT_NAME}:v${DOCKER_IMAGE_TAG}_gcs
+    entrypoint: [bash, /raven/airsim/bridge.sh]
+    network_mode: host
+    ipc: host
+    environment: *local-ros
+    volumes:
+      - ${RAVEN_ROOT}/airsim:/raven/airsim:ro
+      - ${RAVEN_AIRSIM_STATE_DIR}:/state

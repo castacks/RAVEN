@@ -1,0 +1,23 @@
+<launch>
+  <arg name="global_planning" default="false" />
+  <push-ros-namespace namespace="robot_1" />
+  <set_parameter name="use_sim_time" value="true" />
+  <include file="$(find-pkg-share interface_bringup)/launch/interface.launch.xml" />
+  <group>
+    <set_remap from="pid_controller:command" to="/robot_1/control/attitude_unlimited" />
+    <include file="$(find-pkg-share local_bringup)/launch/local.launch.xml">
+      <arg name="local_depth_in_topic" value="/robot_1/sensors/front_stereo/right/depth_ground_truth" />
+    </include>
+  </group>
+  <group if="$(var global_planning)">
+    <set_remap from="/robot_1/sensors/lidar/point_cloud" to="/robot_1/sensors/ouster/point_cloud_raw" />
+    <include file="$(find-pkg-share vdb_mapping_ros2)/launch/vdb_mapping_ros2.py">
+      <arg name="config" value="$(find-pkg-share global_bringup)/config/vdb_params.yaml" />
+    </include>
+  </group>
+  <include file="$(find-pkg-share behavior_bringup)/launch/behavior.launch.xml" />
+  <include file="$(find-pkg-share robot_bringup)/launch/robot_state_publisher.launch.py">
+    <arg name="robot_name" value="robot_1" />
+    <arg name="urdf_file_path" value="/state/generated/iris.urdf" />
+  </include>
+</launch>
