@@ -168,6 +168,20 @@ To start the simulator and flight stack for a sensor check, run
 `raven`. Detach with `Ctrl+B` then `D`, or reconnect with
 `tmux attach -t raven`.
 
+### Mapper and navigation settings
+
+The launcher loads [config/raven.yaml](config/raven.yaml) for both AirSim and
+Isaac Sim. It uses 0.5 m voxels, a 30 m depth limit, 20° ray bins and up to
+100 sampled rays per frame. The mapper logs the active mode, current maximum
+target softmax scores for voxels and rays, and the largest connected voxel
+count against the required minimum. A score of `--` means no current data.
+
+A voxel goal needs at least 5 connected voxels above 0.70. Ray candidates
+must score above 0.60 and pass the forward projection check. RAVEN follows
+the selected path even if a score falls, until arrival, a target change,
+or a valid higher-priority path. Priority runs from voxel to ray to LVLM
+to frontier. A voxel visit requires an overlapping detection on arrival.
+
 ### Connect Foxglove
 
 1. Run `./airsim/foxglove/package.sh` and open the generated

@@ -1,0 +1,35 @@
+# RAVEN ROS mapper defaults for both AirSim and Isaac Sim.
+defaults:
+  - default
+  - override dataset: ros2isaacsim
+  - override mapping: semantic_ray_frontiers_map
+  - _self_
+
+depth_limit: 30.0
+dataset:
+  rgb_resolution: [224, 224]
+  depth_resolution: [224, 224]
+  frame_skip: 5
+
+mapping:
+  vox_size: 0.5
+  max_pts_per_frame: 1000
+  max_empty_pts_per_frame: 3000
+  max_rays_per_frame: 100
+  occ_observ_weight: 100
+  max_occ_cnt: 100
+  fronti_subsampling: 1
+  vox_accum_period: 2
+  ray_accum_period: 4
+  ray_accum_phase: 2
+  angle_bin_size: 20
+  ray_erosion: 0
+  ray_tracing: false
+
+encoder:
+  use_input_conditioner: true
+
+navigation:
+  ray_threshold: 0.60
+  voxel_threshold: 0.70
+  min_cluster: 5

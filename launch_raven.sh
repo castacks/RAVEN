@@ -137,8 +137,9 @@ printf -v rayfronts_cmd '%q ' docker run -it --rm --name rayfronts_container "${
   -e DRONE_X="$DRONE_X" -e DRONE_Y="$DRONE_Y" -e DRONE_Z="$DRONE_Z" \
   -e DRONE_QX="$DRONE_QX" -e DRONE_QY="$DRONE_QY" -e DRONE_QZ="$DRONE_QZ" -e DRONE_QW="$DRONE_QW" \
   -v raven-rayfronts-models:/root/.cache \
+  -v "$RAVEN/config:/workspace/raven_config:ro" \
   -v "$RAVEN/RayFronts:/workspace/RayFronts" -w /workspace/RayFronts "${RAVEN_RAYFRONTS_IMAGE:-rayfronts:desktop}" \
-  bash -c 'source "/opt/ros/${ROS_DISTRO:-humble}/setup.bash" && export CMAKE_INSTALL_PREFIX=/usr/local && ./compile.sh && exec ./run_mapping_server_rosnode.sh'
+  bash -c 'source "/opt/ros/${ROS_DISTRO:-humble}/setup.bash" && export CMAKE_INSTALL_PREFIX=/usr/local && ./compile.sh && exec python3 -m rayfronts.mapping_server_rosnode --config-dir /workspace/raven_config --config-name raven'
 tmux new-window -t "$SESSION" -n "rayfronts"
 tmux send-keys -t "$SESSION:rayfronts" "$rayfronts_cmd" Enter
 
